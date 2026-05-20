@@ -224,7 +224,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DeployDash</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 3s-9 7-9 15c0 2.5 1.3 4.5 3 5.8L8.5 28l4.5-2.5c1 .4 2 .6 3 .6s2-.2 3-.6L23.5 28l-1.5-4.2c1.7-1.3 3-3.3 3-5.8 0-8-9-15-9-15z' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='14' r='3' fill='white' fill-opacity='.85'/%3E%3Cpath d='M14 24c.5 1.5 1 3 2 4 1-1 1.5-2.5 2-4 0 0-1 .5-2 .5s-2-.5-2-.5z' fill='%23f59e0b' fill-opacity='.8'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -234,7 +234,8 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 .nav{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 0;position:sticky;top:0;z-index:100}
 .nav-inner{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:700}
-.logo-icon{width:32px;height:32px;background:var(--grad);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff}
+.logo-icon{width:32px;height:32px;background:var(--grad);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .2s,box-shadow .2s}
+.logo:hover .logo-icon{transform:scale(1.1) rotate(-5deg);box-shadow:0 0 16px rgba(59,130,246,.4)}
 .logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .btn{background:var(--grad);color:#fff;border:none;border-radius:8px;padding:.55rem 1.2rem;font-size:.85rem;font-weight:600;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -287,7 +288,7 @@ h1{font-size:1.5rem;margin-bottom:.5rem}
 </head>
 <body>
 <nav class="nav"><div class="container nav-inner">
-  <div class="logo"><div class="logo-icon">🚀</div><span>DeployDash</span></div>
+  <div class="logo"><div class="logo-icon"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3s-9 7-9 15c0 2.5 1.3 4.5 3 5.8L8.5 28l4.5-2.5c1 .4 2 .6 3 .6s2-.2 3-.6L23.5 28l-1.5-4.2c1.7-1.3 3-3.3 3-5.8 0-8-9-15-9-15z" fill="white"/><circle cx="16" cy="14" r="3" fill="#3b82f6" fill-opacity="0.3"/><path d="M14 24c.5 1.5 1 3 2 4 1-1 1.5-2.5 2-4 0 0-1 .5-2 .5s-2-.5-2-.5z" fill="white" fill-opacity="0.5"/></svg></div><span>DeployDash</span></div>
 </div></nav>
 <div class="container main">
   <h1>Deploy Dashboard</h1>
@@ -295,7 +296,7 @@ h1{font-size:1.5rem;margin-bottom:.5rem}
   <div class="deploy-form fade-in">
     <div class="form-group"><label>GitHub Repo URL *</label><input id="repoUrl" placeholder="https://github.com/user/repo"></div>
     <div class="form-group" style="max-width:180px"><label>Name (optional)</label><input id="appName" placeholder="auto-detect"></div>
-    <button class="btn" onclick="deployRepo()">🚀 Deploy</button>
+    <button class="btn" onclick="deployRepo()"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px;margin-right:4px"><path d="M16 3s-9 7-9 15c0 2.5 1.3 4.5 3 5.8L8.5 28l4.5-2.5c1 .4 2 .6 3 .6s2-.2 3-.6L23.5 28l-1.5-4.2c1.7-1.3 3-3.3 3-5.8 0-8-9-15-9-15z" fill="white"/><circle cx="16" cy="14" r="3" fill="rgba(255,255,255,0.3)"/><path d="M14 24c.5 1.5 1 3 2 4 1-1 1.5-2.5 2-4 0 0-1 .5-2 .5s-2-.5-2-.5z" fill="white" fill-opacity="0.5"/></svg> Deploy</button>
   </div>
   <div class="stats fade-in" id="statsRow"></div>
   <div id="appsEl"></div>
@@ -317,7 +318,7 @@ async function load(){
     <div class="stat"><div class="stat-val">${running}</div><div class="stat-label">Running</div></div>
     <div class="stat"><div class="stat-val">${apps.length-running}</div><div class="stat-label">Stopped</div></div>`;
 
-  if(!apps.length){document.getElementById('appsEl').innerHTML='<div class="empty">🚀 No apps deployed yet. Paste a GitHub URL above to get started!</div>';return}
+  if(!apps.length){document.getElementById('appsEl').innerHTML='<div class="empty"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-4px;margin-right:6px"><defs><linearGradient id="esG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><path d="M16 3s-9 7-9 15c0 2.5 1.3 4.5 3 5.8L8.5 28l4.5-2.5c1 .4 2 .6 3 .6s2-.2 3-.6L23.5 28l-1.5-4.2c1.7-1.3 3-3.3 3-5.8 0-8-9-15-9-15z" fill="url(#esG)"/><circle cx="16" cy="14" r="3" fill="white" fill-opacity="0.85"/><path d="M14 24c.5 1.5 1 3 2 4 1-1 1.5-2.5 2-4 0 0-1 .5-2 .5s-2-.5-2-.5z" fill="#f59e0b" fill-opacity="0.8"/></svg> No apps deployed yet. Paste a GitHub URL above to get started!</div>';return}
 
   document.getElementById('appsEl').innerHTML=apps.map(a=>`
     <div class="app-card fade-in">
